@@ -65,10 +65,24 @@ body{overflow-x:hidden}
 /* Use each original flap image as-is: circular white rim, no added outline or crop. */
 .rebuilt-hero .hero-flap{aspect-ratio:auto;width:auto;height:auto;display:block;border:0;border-radius:0;padding:0;background:transparent;box-shadow:none;clip-path:none;object-fit:contain;filter:drop-shadow(0 5px 4px rgba(0,0,0,.14))}
 .rebuilt-hero .hero-flap.m{width:24%}.rebuilt-hero .hero-flap.ra{width:26%}.rebuilt-hero .hero-flap.p{width:26%}.rebuilt-hero .hero-flap.g{width:26%}.rebuilt-hero .hero-flap.f{width:32%}.rebuilt-hero .hero-flap.ya{width:29%}.rebuilt-hero .hero-flap.l{width:32%}
+
+/* Tema scuro attivabile dalla pagina; tema chiaro come predefinito. */
+:root[data-theme="dark"]{--ink:#f6f6f6;--paper:#08090b;--line:#e4e6e9;--soft:#101114;color-scheme:dark}
+:root[data-theme="dark"] body,:root[data-theme="dark"] header,:root[data-theme="dark"] .steps,:root[data-theme="dark"] .origin,:root[data-theme="dark"] .contact{background:#08090b;color:#f6f6f6}
+:root[data-theme="dark"] header{border-bottom-color:#e4e6e9}
+:root[data-theme="dark"] .navlinks>a:not(.nav-cta){color:#f4f5f7}
+:root[data-theme="dark"] .step+.step,:root[data-theme="dark"] .origin,:root[data-theme="dark"] .contact,:root[data-theme="dark"] .social+.social,:root[data-theme="dark"] .footer{border-color:#e4e6e9}
+:root[data-theme="dark"] .origin p,:root[data-theme="dark"] .contact-note,:root[data-theme="dark"] .footer span,:root[data-theme="dark"] .demo-intro{color:#cfd1d6}
+:root[data-theme="dark"] .prototype,:root[data-theme="dark"] .turn-list span{background:#111216;border-color:#999da5;color:#f6f6f6}
+:root[data-theme="dark"] .caption{background:#111216;color:#f6f6f6}
+:root[data-theme="dark"] .points{background:#183c50;color:#fff}
+.theme-toggle{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 13px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:700 14px "FLAPMAG Rounded",Arial,sans-serif;cursor:pointer}
+.theme-toggle:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:620px){.theme-toggle{font-size:12px;padding:7px 10px;min-height:38px}.nav{gap:10px}.brand{width:clamp(125px,38vw,180px)}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a href="#inizio" class="brand" aria-label="FLAP MAG, torna all'inizio"><img src="assets/logo.svg" alt="FLAP MAG"></a><nav class="navlinks" aria-label="Navigazione principale"><a href="#come-si-gioca">Come si gioca</a><a href="#storia">La storia</a><a class="nav-cta" href="#contatti">Seguici</a></nav></div></header>
+<header><div class="wrap nav"><a href="#inizio" class="brand" aria-label="FLAP MAG, torna all'inizio"><img src="assets/logo.svg" alt="FLAP MAG"></a><nav class="navlinks" aria-label="Navigazione principale"><a href="#come-si-gioca">Come si gioca</a><a href="#storia">La storia</a><a class="nav-cta" href="#contatti">Seguici</a></nav><button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Attiva tema scuro">☾ <span>Tema scuro</span></button></div></header>
 <main>
 <section class="hero rebuilt-hero" id="inizio"><div class="wrap rebuilt-grid"><div class="rebuilt-copy"><h1>Sfida la forza invisibile.</h1><p>Lancia i flap. Crea catene.<br>Conquista la Flapboard.</p><a class="button" href="#come-si-gioca">Guarda come si gioca</a></div><div class="flap-cloud" aria-label="Sequenza di flap FLAP MAG"><img class="hero-flap m" src="assets/hero-m.png" alt="Flap blu M"><img class="hero-flap ra" src="assets/hero-red-a.png" alt="Flap rosso A"><img class="hero-flap p" src="assets/hero-p.png" alt="Flap verde P"><img class="hero-flap g" src="assets/hero-g.png" alt="Flap giallo G"><img class="hero-flap f" src="assets/hero-f.png" alt="Flap rosso F"><img class="hero-flap ya" src="assets/hero-yellow-a.png" alt="Flap giallo A"><img class="hero-flap l" src="assets/hero-l.png" alt="Flap blu L"></div></div><span class="hero-disc hero-disc-a"></span><span class="hero-disc hero-disc-b"></span></section>
 <hr class="section-rule">
@@ -89,6 +103,7 @@ body{overflow-x:hidden}
 <a class="social" href="mailto:info@flapmag.com?subject=Messaggio%20per%20FLAP%20MAG"><svg class="icon" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="34" height="26" rx="5" fill="none" stroke="#ed2939" stroke-width="3"/><path d="m5 10 15 12 15-12" fill="none" stroke="#ed2939" stroke-width="3" stroke-linejoin="round"/></svg><span>Scrivimi</span></a></div><p class="contact-note">Seguici, scopri le modalità e raccontaci la tua partita.</p></div></section>
 </main><footer><div class="wrap footer"><img src="assets/logo.svg" alt="FLAP MAG"><span>Lancia · Collega · Segna</span></div></footer>
 <script>
+(()=>{const root=document.documentElement;const button=document.getElementById('theme-toggle');if(!button)return;const saved=localStorage.getItem('flapmag-theme');const initial=saved==='dark'?'dark':'light';const apply=theme=>{const dark=theme==='dark';root.dataset.theme=theme;button.setAttribute('aria-pressed',String(dark));button.setAttribute('aria-label',dark?'Attiva tema chiaro':'Attiva tema scuro');button.querySelector('span').textContent=dark?'Tema chiaro':'Tema scuro';button.firstChild.textContent=dark?'☀ ':'☾ ';document.querySelector('meta[name="theme-color"]').content=dark?'#08090b':'#ffffff'};apply(initial);button.addEventListener('click',()=>{const next=root.dataset.theme==='dark'?'light':'dark';apply(next);localStorage.setItem('flapmag-theme',next)})})();
 (()=>{const demo=document.getElementById('chain-demo');const replay=document.getElementById('replay-chain');if(!demo||!replay)return;const play=()=>{demo.classList.remove('play');void demo.offsetWidth;demo.classList.add('play')};if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){play();observer.disconnect()}},{threshold:.35});observer.observe(demo)}else play();replay.addEventListener('click',play)})();
 </script>
 </body></html>
